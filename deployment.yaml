@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: student-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: student-app
+  template:
+    metadata:
+      labels:
+        app: student-app
+    spec:
+      containers:
+      - name: student-app
+        image: <your-dockerhub-username>/student-app:latest
+        ports:
+        - containerPort: 5000
+        env:
+        - name: DB_HOST
+          value: "your-rds-endpoint"
+        - name: DB_USER
+          value: "admin"
+        - name: DB_PASSWORD
+          value: "password!12"
+        - name: DB_NAME
+          value: "studentdb"
